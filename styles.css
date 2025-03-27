@@ -1,0 +1,16 @@
+/* Styling for the table */
+table {
+    border-collapse: collapse; /* Ensures no gaps between borders */
+    border: 1px solid black; /* Border around the table */
+    margin: auto; /* Horizontally centers the table */
+    position: absolute; /* Enables positioning */
+    top: 50%; /* Centers vertically */
+    left: 50%; /* Centers horizontally */
+    transform: translate(-50%, -50%); /* Adjusts for table's own dimensions */
+}
+
+/* Styling for table cells */
+td {
+    padding: 15px; /* Padding inside each cell */
+    border: 1px solid black; /* Border around each cell */
+}
