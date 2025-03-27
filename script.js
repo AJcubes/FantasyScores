@@ -17,17 +17,16 @@ function convertArrayToTable(array, tableId) {
   });
 }
 
-async function fetchAndFormatPointsTable() {
-  const url = 'https://ipl-okn0.onrender.com/ipl-2025-points-table'; // API URL
+async function fetchPointsTable() {
+  const proxyUrl = '/.netlify/functions/proxy'; // Proxy endpoint hosted on Netlify
 
   try {
-    const response = await fetch(url);
-
+    const response = await fetch(proxyUrl); // Fetch data from the proxy
     if (!response.ok) throw new Error('Failed to fetch points table');
 
-    const data = await response.json(); // Parse the JSON response
+    const data = await response.json(); // Parse the response JSON
 
-    // Create short forms for team names
+    // Convert the dictionary into a 2D list (table format)
     const teamShortNames = {
       "Sunrisers Hyderabad": "SRH",
       "Rajasthan Royals": "RR",
@@ -41,15 +40,13 @@ async function fetchAndFormatPointsTable() {
       "Gujarat Titans": "GT"
     };
 
-    // Prepare the table with headers
     const table = [
       ["Team", "M", "W", "L", "T", "N/R", "PT", "NRR"] // Table headers
     ];
 
-    // Process the dictionary and add rows to the table
     Object.values(data.points_table).forEach(team => {
       table.push([
-        teamShortNames[team.Name],   // Short form of team name
+        teamShortNames[team.Name],   // Short form of the team name
         team.Played,                 // Matches (M)
         team.Won,                    // Wins (W)
         team.Loss,                   // Losses (L)
@@ -60,10 +57,10 @@ async function fetchAndFormatPointsTable() {
       ]);
     });
 
-    return table; // Return the 2D list
+    return table; // Return the formatted table
   } catch (error) {
     console.error('Error fetching points table:', error);
-    return []; // Return an empty table in case of an error
+    return []; // Return an empty table on error
   }
 }
 
