@@ -21,20 +21,17 @@ async function fetchPointsTable() {
   const proxyUrl = '/.netlify/functions/proxy'; // Proxy endpoint hosted on Netlify
 
   try {
-    console.log('Fetching points table from proxy...'); // Log when the function starts
+    console.log('Fetching points table from proxy...'); // Debug log
 
     const response = await fetch(proxyUrl); // Fetch data from the proxy
-    console.log('Proxy response status:', response.status); // Log the HTTP status
-
-    if (!response.ok) {
-      throw new Error(`Failed to fetch points table: ${response.status}`);
-    }
+    if (!response.ok) throw new Error(`Failed to fetch points table: ${response.status}`);
 
     const data = await response.json(); // Parse the response JSON
-    console.log('Data received from proxy:', data); // Log the received data
+    console.log('Data received from proxy:', data); // Log the raw response data
 
     // Validate the structure of the response
     if (!data || !data.points_table) {
+      console.error('Invalid data structure:', data); // Log the invalid structure
       throw new Error('Invalid data structure: points_table is missing');
     }
 
@@ -55,20 +52,18 @@ async function fetchPointsTable() {
     const table = [
       ["Team", "M", "W", "L", "T", "N/R", "PT", "NRR"] // Table headers
     ];
-    console.log('Formatting data into table...'); // Log when formatting starts
 
     Object.values(data.points_table).forEach(team => {
       const row = [
-        teamShortNames[team.Name] || team.Name, // Fallback to full name if short name is not available
-        team.Played,                            // Matches (M)
-        team.Won,                               // Wins (W)
-        team.Loss,                              // Losses (L)
-        team.Draw || 0,                         // Draws (T, default to 0)
-        team['No Result'] || 0,                 // No Result (N/R, default to 0)
-        team.Points,                            // Points (PT)
-        team['Net Run Rate']                    // Net Run Rate (NRR)
+        teamShortNames[team.Name] || team.Name,
+        team.Played,
+        team.Won,
+        team.Loss,
+        team.Draw || 0,
+        team['No Result'] || 0,
+        team.Points,
+        team['Net Run Rate']
       ];
-      console.log('Adding row to table:', row); // Log each row being added
       table.push(row);
     });
 
@@ -81,20 +76,8 @@ async function fetchPointsTable() {
 }
 
 (async () => {
-  const pointsTable = await fetchPointsTable(); // Call the function and store the result
-  console.log('Formatted Points Table:', pointsTable); // Log the final table to verify its output
-
-  // Example: Displaying the table data on the webpage
-  const tableElement = document.getElementById('pointsTable'); // Assume there's a table element in your HTML
-  pointsTable.forEach(row => {
-    const rowElement = document.createElement('tr');
-    row.forEach(cell => {
-      const cellElement = document.createElement('td');
-      cellElement.textContent = cell; // Add the cell content
-      rowElement.appendChild(cellElement); // Append the cell to the row
-    });
-    tableElement.appendChild(rowElement); // Append the row to the table
-  });
+  await fetchPointsTable(); // Calls the function to populate the pointsTable variable
+  console.log('Points Table:', pointsTable); // Logs the pointsTable variable
 })();
 
 console.log("New log for pointsTable: ", pointsTable);
