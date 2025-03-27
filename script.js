@@ -88,9 +88,6 @@ async function fetchPointsTable() {
 (async () => {
   pointsTable = await fetchPointsTable(); // Calls the function to populate the pointsTable variable
   console.log('Points Table:', pointsTable); // Logs the pointsTable variable
+  console.log("New log for pointsTable: ", pointsTable);
+  convertArrayToTable(pointsTable, 'myTable');
 })();
-
-console.log("New log for pointsTable: ", pointsTable);
-
-// Call the function to populate the table
-convertArrayToTable(pointsTable, 'myTable');
