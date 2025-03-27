@@ -21,10 +21,17 @@ async function fetchPointsTable() {
   const proxyUrl = '/.netlify/functions/proxy'; // Proxy endpoint hosted on Netlify
 
   try {
+    console.log('Fetching points table from proxy...'); // Log when the function starts
+
     const response = await fetch(proxyUrl); // Fetch data from the proxy
-    if (!response.ok) throw new Error(`Failed to fetch points table: ${response.status}`);
+    console.log('Proxy response status:', response.status); // Log the HTTP status
+
+    if (!response.ok) {
+      throw new Error(`Failed to fetch points table: ${response.status}`);
+    }
 
     const data = await response.json(); // Parse the response JSON
+    console.log('Data received from proxy:', data); // Log the received data
 
     // Validate the structure of the response
     if (!data || !data.points_table) {
@@ -48,9 +55,10 @@ async function fetchPointsTable() {
     const table = [
       ["Team", "M", "W", "L", "T", "N/R", "PT", "NRR"] // Table headers
     ];
+    console.log('Formatting data into table...'); // Log when formatting starts
 
     Object.values(data.points_table).forEach(team => {
-      table.push([
+      const row = [
         teamShortNames[team.Name] || team.Name, // Fallback to full name if short name is not available
         team.Played,                            // Matches (M)
         team.Won,                               // Wins (W)
@@ -59,15 +67,37 @@ async function fetchPointsTable() {
         team['No Result'] || 0,                 // No Result (N/R, default to 0)
         team.Points,                            // Points (PT)
         team['Net Run Rate']                    // Net Run Rate (NRR)
-      ]);
+      ];
+      console.log('Adding row to table:', row); // Log each row being added
+      table.push(row);
     });
 
+    console.log('Final formatted table:', table); // Log the final table
     return table; // Return the formatted table
   } catch (error) {
-    console.error('Error fetching points table:', error);
+    console.error('Error fetching points table:', error); // Log the error
     return []; // Return an empty table on error
   }
 }
+
+(async () => {
+  const pointsTable = await fetchPointsTable(); // Call the function and store the result
+  console.log('Formatted Points Table:', pointsTable); // Log the final table to verify its output
+
+  // Example: Displaying the table data on the webpage
+  const tableElement = document.getElementById('pointsTable'); // Assume there's a table element in your HTML
+  pointsTable.forEach(row => {
+    const rowElement = document.createElement('tr');
+    row.forEach(cell => {
+      const cellElement = document.createElement('td');
+      cellElement.textContent = cell; // Add the cell content
+      rowElement.appendChild(cellElement); // Append the cell to the row
+    });
+    tableElement.appendChild(rowElement); // Append the row to the table
+  });
+})();
+
+console.log("New log for pointsTable: ", pointsTable);
 
 // Call the function to populate the table
 convertArrayToTable(pointsTable, 'myTable');
