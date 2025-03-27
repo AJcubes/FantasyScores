@@ -66,7 +66,7 @@ async function fetchPointsTable() {
 
 // Synchronous-like Wrapper
 (async () => {
-  const pointsTable = await fetchAndFormatPointsTable();
+  const pointsTable = await fetchPointsTable();
   console.log(pointsTable);
 })();
 
