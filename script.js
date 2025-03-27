@@ -86,7 +86,7 @@ async function fetchPointsTable() {
 }
 
 (async () => {
-  await fetchPointsTable(); // Calls the function to populate the pointsTable variable
+  pointsTable = await fetchPointsTable(); // Calls the function to populate the pointsTable variable
   console.log('Points Table:', pointsTable); // Logs the pointsTable variable
 })();
 
