@@ -10,13 +10,13 @@
   },
   "devDependencies": {
     "prettier": "^3.3.1",
-    "vite": "^5.1.6"
+    "vite": "^6.2.3"
   },
   "dependencies": {
     "express": "^4.21.2",
     "firebase": "^11.4.0",
     "gapi-script": "^1.2.0",
     "googleapis": "^146.0.0",
-    "node-fetch": "^3.3.2"
+    "node-fetch": "^2.7.0"
   }
 }
