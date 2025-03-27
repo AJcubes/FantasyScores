@@ -1,4 +1,16 @@
 let pointsTable = [];
+let predictions = {
+  "Kunal": {"SRH": 1, "MI": 2, "DC": 3, "CSK": 4, "KKR": 5, "GT": 6, "RCB": 7, "RR": 8, "LSG": 9, "PBKS": 10},
+  "Ankit": {"MI": 1, "SRH": 2, "CSK": 3, "KKR": 4, "RCB": 5, "GT": 6, "DC": 7, "LSG": 8, "PBKS": 9, "RR": 10},
+  "Pradeep": {"RCB": 1, "CSK": 2, "KKR": 3, "MI": 4, "SRH": 5, "DC": 6, "LSG": 7, "RR": 8, "PBKS": 9, "GT": 10},
+  "Rathi": {"SRH": 1, "MI": 2, "CSK": 3, "KKR": 4, "DC": 5, "RCB": 6, "PBKS": 7, "GT": 8, "LSG": 9, "RR": 10},
+  "Rajat": {"CSK": 1, "RR": 2, "SRH": 3, "DC": 4, "KKR": 5, "PBKS": 6, "MI": 7, "RCB": 8, "LSG": 9, "GT": 10},
+  "Bairathi": {"MI": 1, "CSK": 2, "SRH": 3, "KKR": 4, "PBKS": 5, "RCB": 6, "DC": 7, "GT": 8, "LSG": 9, "RR": 10},
+  "Sid": {"SRH": 1, "DC": 2, "CSK": 3, "PBKS": 4, "MI": 5, "KKR": 6, "RR": 7, "GT": 8, "RCB": 9, "LSG": 10},
+  "Vineet": {"MI": 1, "SRH": 2, "KKR": 3, "RCB": 4, "CSK": 5, "GT": 6, "PBKS": 7, "DC": 8, "RR": 9, "LSG": 10}
+};
+let totals = {};
+let players = Object.keys(predictions);
 
 // Function to convert a JavaScript array to a table
 function convertArrayToTable(array, tableId) {
@@ -86,8 +98,33 @@ async function fetchPointsTable() {
 }
 
 (async () => {
+  let playerTotal
   pointsTable = await fetchPointsTable(); // Calls the function to populate the pointsTable variable
   console.log('Points Table:', pointsTable); // Logs the pointsTable variable
+  // console.log(Math.abs(2 - predictions["Kunal"][pointsTable[2][0]]))
+  players.forEach((player) => {
+    playerTotal = 0;
+    for (let j = 1; j <= 10; j++) {
+      playerTotal += Math.abs(j - predictions[player][pointsTable[j][0]]);
+    }
+    totals[player] = playerTotal;
+  })
+  totals = Object.fromEntries(Object.entries(totals).sort((a, b) => a[1] - b[1]))
+  console.log("New totals: ", totals);
+  console.log("JSON data: ", JSON.stringify(totals))
+  const tableWidth = pointsTable[0].length;
+  players = Object.keys(totals);
+  for (let x = 0; x < players.length; x++) {
+    pointsTable[0][pointsTable[0].length] = players[x];
+    for (let y = 1; y < pointsTable.length; y++) {
+      let prediction = predictions[players[x]][pointsTable[y][0]];
+      pointsTable[y][tableWidth + x] = `${Math.abs(y - prediction)} (${prediction})`;
+    }
+  }
+  let z = pointsTable.length
+  pointsTable[z] = ["", "", "", "", "", "", "","Totals"];
+  pointsTable[z] = pointsTable[z].concat(Object.values(totals));
   console.log("New log for pointsTable: ", pointsTable);
+  console.log("New JSON log for pointsTable: ", JSON.stringify(pointsTable));
   convertArrayToTable(pointsTable, 'myTable');
 })();

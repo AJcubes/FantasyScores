@@ -7,10 +7,45 @@ table {
     top: 50%; /* Centers vertically */
     left: 50%; /* Centers horizontally */
     transform: translate(-50%, -50%); /* Adjusts for table's own dimensions */
+    table-layout: fixed; /* Ensures consistent column widths */
+    width: 900px; /* Set the total table width to balance all columns */
 }
 
-/* Styling for table cells */
-td {
-    padding: 15px; /* Padding inside each cell */
+/* Styling for the first 8 columns */
+table td:nth-child(-n+8) {
+    width: 60px; /* Reduced width for the first 8 columns */
+    box-sizing: border-box; /* Ensures padding and borders are included */
+}
+
+/* Styling for table cells after the 8th column */
+table td:nth-child(n+9) {
+    width: 70px; /* Slightly wider width for the columns after the 8th */
+    height: 50px; /* Keep consistent height across the table */
+    text-align: center; /* Center align text */
+    vertical-align: middle; /* Vertically align content */
+    box-sizing: border-box; /* Includes padding and borders */
+}
+
+/* General styling for table cells */
+table td {
+    padding: 8px; /* Padding inside each cell */
     border: 1px solid black; /* Border around each cell */
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Alternating row colors */
+table tr:nth-child(odd) {
+    background-color: white; /* White for odd rows */
+}
+table tr:nth-child(even) {
+    background-color: #f2f2f2; /* Light gray for even rows */
+}
+
+/* Optional: Styling for header row */
+table th {
+    background-color: #fff4e6; /* Light beige background for headers */
+    text-align: center;
+    padding: 10px;
+    border: 1px solid black; /* Border around each header cell */
 }
