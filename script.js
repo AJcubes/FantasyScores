@@ -30,12 +30,19 @@ async function fetchPointsTable() {
     console.log('Data received from proxy:', data); // Log the raw response data
 
     // Validate the structure of the response
-    if (!data || !data.points_table) {
-      console.error('Invalid data structure:', data); // Log the invalid structure
-      throw new Error('Invalid data structure: points_table is missing');
+    if (!data || Object.keys(data).length === 0) {
+      throw new Error('Invalid data structure: no team data found');
     }
 
-    // Convert the dictionary into a 2D list (table format)
+    // Sort the keys numerically (e.g., "Team 1", "Team 2", ...)
+    const sortedKeys = Object.keys(data).sort((a, b) => {
+      // Extract the numeric part of the keys and sort them
+      const numA = parseInt(a.replace('Team ', ''));
+      const numB = parseInt(b.replace('Team ', ''));
+      return numA - numB;
+    });
+
+    // Convert the sorted data into a 2D list (table format)
     const teamShortNames = {
       "Sunrisers Hyderabad": "SRH",
       "Rajasthan Royals": "RR",
@@ -53,21 +60,24 @@ async function fetchPointsTable() {
       ["Team", "M", "W", "L", "T", "N/R", "PT", "NRR"] // Table headers
     ];
 
-    Object.values(data.points_table).forEach(team => {
+    // Iterate over the sorted keys and process the data
+    sortedKeys.forEach(key => {
+      const team = data[key];
       const row = [
-        teamShortNames[team.Name] || team.Name,
-        team.Played,
-        team.Won,
-        team.Loss,
-        team.Draw || 0,
-        team['No Result'] || 0,
-        team.Points,
-        team['Net Run Rate']
+        teamShortNames[team.Name] || team.Name, // Fallback to full name if short name is not available
+        team.Played,                            // Matches (M)
+        team.Won,                               // Wins (W)
+        team.Loss,                              // Losses (L)
+        team.Draw || 0,                         // Draws (T, default to 0)
+        team['No Result'] || 0,                 // No Result (N/R, default to 0)
+        team.Points,                            // Points (PT)
+        team['Net Run Rate']                    // Net Run Rate (NRR)
       ];
+      console.log('Adding row to table:', row); // Debug log for each row
       table.push(row);
     });
 
-    console.log('Final formatted table:', table); // Log the final table
+    console.log('Final sorted table:', table); // Log the final table
     return table; // Return the formatted table
   } catch (error) {
     console.error('Error fetching points table:', error); // Log the error
