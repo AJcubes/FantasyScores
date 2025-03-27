@@ -22,9 +22,14 @@ async function fetchPointsTable() {
 
   try {
     const response = await fetch(proxyUrl); // Fetch data from the proxy
-    if (!response.ok) throw new Error('Failed to fetch points table');
+    if (!response.ok) throw new Error(`Failed to fetch points table: ${response.status}`);
 
     const data = await response.json(); // Parse the response JSON
+
+    // Validate the structure of the response
+    if (!data || !data.points_table) {
+      throw new Error('Invalid data structure: points_table is missing');
+    }
 
     // Convert the dictionary into a 2D list (table format)
     const teamShortNames = {
@@ -46,14 +51,14 @@ async function fetchPointsTable() {
 
     Object.values(data.points_table).forEach(team => {
       table.push([
-        teamShortNames[team.Name],   // Short form of the team name
-        team.Played,                 // Matches (M)
-        team.Won,                    // Wins (W)
-        team.Loss,                   // Losses (L)
-        team.Draw || 0,              // Draws (T, default to 0)
-        team['No Result'] || 0,      // No Result (N/R, default to 0)
-        team.Points,                 // Points (PT)
-        team['Net Run Rate']         // Net Run Rate (NRR)
+        teamShortNames[team.Name] || team.Name, // Fallback to full name if short name is not available
+        team.Played,                            // Matches (M)
+        team.Won,                               // Wins (W)
+        team.Loss,                              // Losses (L)
+        team.Draw || 0,                         // Draws (T, default to 0)
+        team['No Result'] || 0,                 // No Result (N/R, default to 0)
+        team.Points,                            // Points (PT)
+        team['Net Run Rate']                    // Net Run Rate (NRR)
       ]);
     });
 
@@ -63,13 +68,6 @@ async function fetchPointsTable() {
     return []; // Return an empty table on error
   }
 }
-
-// Synchronous-like Wrapper
-(async () => {
-  const pointsTable = await fetchPointsTable();
-  console.log(pointsTable);
-})();
-
 
 // Call the function to populate the table
 convertArrayToTable(pointsTable, 'myTable');
