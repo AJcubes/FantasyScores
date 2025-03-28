@@ -35,7 +35,7 @@ const title = document.getElementById('title');
   totalsList = Object.keys(totals);
   for (let x = 1; x <= 8; x++) {
     console.log("List test: ", totalsList, "x: ", x)
-    document.getElementById(x.toString()).textContent = `${totalsList[x - 1]}'s Prediction`;
+    document.getElementById(x.toString()).textContent = `${x}. ${totalsList[x - 1]}'s Prediction`;
   }
   waiter = true
 })();
