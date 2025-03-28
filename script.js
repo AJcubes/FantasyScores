@@ -1,4 +1,5 @@
 let pointsTable = [];
+
 let predictions = {
   "Kunal": {"SRH": 1, "MI": 2, "DC": 3, "CSK": 4, "KKR": 5, "GT": 6, "RCB": 7, "RR": 8, "LSG": 9, "PBKS": 10},
   "Ankit": {"MI": 1, "SRH": 2, "CSK": 3, "KKR": 4, "RCB": 5, "GT": 6, "DC": 7, "LSG": 8, "PBKS": 9, "RR": 10},
@@ -9,19 +10,113 @@ let predictions = {
   "Sid": {"SRH": 1, "DC": 2, "CSK": 3, "PBKS": 4, "MI": 5, "KKR": 6, "RR": 7, "GT": 8, "RCB": 9, "LSG": 10},
   "Vineet": {"MI": 1, "SRH": 2, "KKR": 3, "RCB": 4, "CSK": 5, "GT": 6, "PBKS": 7, "DC": 8, "RR": 9, "LSG": 10}
 };
+
+let playerTotal
+let prediction
 let totals = {};
+let totalsList
 let players = Object.keys(predictions);
+let waiter = false
+const tableElement = document.getElementById('pointsTable');
+const predictionTable = document.getElementById('predictionTable');
+const title = document.getElementById('title');
+
+(async () => {
+  pointsTable = await fetchPointsTable(); // Calls the function to populate the pointsTable variable
+  console.log('Points Table:', pointsTable); // Logs the pointsTable variable
+  players.forEach((player) => {
+    playerTotal = 0;
+    for (let j = 1; j <= 10; j++) {
+      playerTotal += Math.abs(j - predictions[player][pointsTable[j][0]]);
+    }
+    totals[player] = playerTotal;
+  })
+  totals = Object.fromEntries(Object.entries(totals).sort((a, b) => a[1] - b[1]))
+  totalsList = Object.keys(totals);
+  for (let x = 1; x <= 8; x++) {
+    console.log("List test: ", totalsList, "x: ", x)
+    document.getElementById(x.toString()).textContent = `${totalsList[x - 1]}'s Prediction`;
+  }
+  waiter = true
+})();
+
+function goHome() {
+  title.style.display = 'block';
+  tableElement.style.display = 'none';
+  predictionTable.style.display = 'none';
+}
+
+function showPointsTable() {
+  tableElement.style.display = 'block';
+  predictionTable.style.display = 'none';
+  title.style.display = 'none';
+}
+
+function showPrediction(person) {
+  prediction = []
+  console.log(JSON.stringify(totalsList));
+  console.log(JSON.stringify(totalsList[person]));
+  prediction = [[totalsList[person], "Teams"]]
+  for (let i = 0; i < 10; i++) {
+    let teamList = Object.keys(predictions[totalsList[person]]);
+    prediction.push([i + 1, teamList[i]])
+  }
+  console.log("The final log(down): ", JSON.stringify(prediction));
+  convertArrayToTable(prediction, 'predictionTable');
+  tableElement.style.display = 'none';
+  predictionTable.style.display = 'block';
+  title.style.display = 'none';
+}
+
+function showFirstPrediction() {
+  showPrediction(0);
+}
+
+function showSecondPrediction() {
+  showPrediction(1);
+}
+
+function showThirdPrediction() {
+  showPrediction(2);
+}
+
+function showFourthPrediction() {
+  showPrediction(3);
+}
+
+function showFifthPrediction() {
+  showPrediction(4);
+}
+
+function showSixthPrediction() {
+  showPrediction(5);
+}
+
+function showSeventhPrediction() {
+  showPrediction(6);
+}
+
+function showEighthPrediction() {
+  showPrediction(7);
+}
 
 // Function to convert a JavaScript array to a table
 function convertArrayToTable(array, tableId) {
   const table = document.getElementById(tableId);
+
+  for (let row of table.rows) {
+    // Delete all cells in the current row
+    while (row.cells.length > 0) {
+      row.deleteCell(0);
+    }
+  }
 
   array.forEach(rowData => {
     const row = document.createElement('tr'); // Create a new row
 
     rowData.forEach(cellData => {
       const cell = document.createElement('td'); // Create a new cell
-      cell.textContent = cellData; // Add data to the cell
+      cell.innerHTML = cellData; // Add data to the cell
       row.appendChild(cell); // Append the cell to the row
     });
 
@@ -98,19 +193,10 @@ async function fetchPointsTable() {
 }
 
 (async () => {
-  let playerTotal
-  pointsTable = await fetchPointsTable(); // Calls the function to populate the pointsTable variable
-  console.log('Points Table:', pointsTable); // Logs the pointsTable variable
-  // console.log(Math.abs(2 - predictions["Kunal"][pointsTable[2][0]]))
-  players.forEach((player) => {
-    playerTotal = 0;
-    for (let j = 1; j <= 10; j++) {
-      playerTotal += Math.abs(j - predictions[player][pointsTable[j][0]]);
-    }
-    totals[player] = playerTotal;
-  })
-  totals = Object.fromEntries(Object.entries(totals).sort((a, b) => a[1] - b[1]))
-  console.log("New totals: ", totals);
+  while (!waiter) {
+    await new Promise(resolve => setTimeout(resolve, 1)); // Wait for 1 millisecond before checking again
+  }
+    console.log("New totals: ", totals);
   console.log("JSON data: ", JSON.stringify(totals))
   const tableWidth = pointsTable[0].length;
   players = Object.keys(totals);
@@ -118,13 +204,19 @@ async function fetchPointsTable() {
     pointsTable[0][pointsTable[0].length] = players[x];
     for (let y = 1; y < pointsTable.length; y++) {
       let prediction = predictions[players[x]][pointsTable[y][0]];
-      pointsTable[y][tableWidth + x] = `${Math.abs(y - prediction)} (${prediction})`;
+      let score = Math.abs(y - prediction)
+      pointsTable[y][tableWidth + x] = `<b>${(score === 0) ? `<span style="color: #228B22;">${score}</span>` : score}</b>${(score === 0) ? `<span style="color: #228B22;"> (${prediction})</span>` : ` (${prediction})`}`;
     }
   }
   let z = pointsTable.length
   pointsTable[z] = ["", "", "", "", "", "", "","Totals"];
-  pointsTable[z] = pointsTable[z].concat(Object.values(totals));
+  let totalsColored = Object.values(totals);
+  totalsColored[0] = `<span style="color: #0000CD;">${totalsColored[0]}</span>`
+  totalsColored[totalsColored.length - 1] = `<span style="color: #B22222;">${totalsColored[totalsColored.length - 1]}</span>`
+  pointsTable[z] = pointsTable[z].concat(totalsColored);
   console.log("New log for pointsTable: ", pointsTable);
   console.log("New JSON log for pointsTable: ", JSON.stringify(pointsTable));
-  convertArrayToTable(pointsTable, 'myTable');
+  convertArrayToTable(pointsTable, 'pointsTable');
 })();
+
+goHome()

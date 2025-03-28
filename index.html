@@ -4,9 +4,41 @@
   <title>Fantasy Scores - IPL Predictions League</title>
   <!-- Link to the external CSS file -->
   <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.png" type="image/png">
 </head>
 <body>
-<table id="myTable"></table>
+<table id="pointsTable" style="display: none;"></table>
+<table id="predictionTable" style="display: none;"></table>
 <!-- Link to the external JavaScript file -->
+<div class="navbar">
+  <div class="logo">
+    <img src="favicon.png" alt="Logo">
+  </div>
+  <div class="dropdown">
+    <button class="dropbtn" onclick="goHome()">Home</button>
+  </div>
+  <!-- Points Table -->
+  <div class="dropdown">
+    <button class="dropbtn" onclick="showPointsTable()">Points Table</button>
+  </div>
+  <!-- Predictions Dropdown -->
+  <div class="dropdown">
+    <button class="dropbtn">Predictions</button>
+    <div class="dropdown-content">
+      <a id="1" href="#" onclick="showFirstPrediction()"></a>
+      <a id="2" href="#" onclick="showSecondPrediction()"></a>
+      <a id="3" href="#" onclick="showThirdPrediction()"></a>
+      <a id="4" href="#" onclick="showFourthPrediction()"></a>
+      <a id="5" href="#" onclick="showFifthPrediction()"></a>
+      <a id="6" href="#" onclick="showSixthPrediction()"></a>
+      <a id="7" href="#" onclick="showSeventhPrediction()"></a>
+      <a id="8" href="#" onclick="showEighthPrediction()"></a>
+    </div>
+  </div>
+</div>
+<div id="title" class="center-content">
+  <h1>Fantasy Scores - IPL Predictions League</h1>
+  <h2>Points Tables and Predictions</h2>
+</div>
 <script src="script.js"></script>
 </body>
