@@ -22,7 +22,7 @@ body::before {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(255, 255, 255, 0.6);
+    background-color: rgba(255, 255, 255, 0.7); /* Slightly increased opacity for better readability */
     z-index: -1;
 }
 
@@ -31,54 +31,59 @@ body::before {
 }
 
 .center-content h1 {
-    font-size: 3em;
-    color: #333;
+    font-size: 3.5em;
+    color: #1a237e; /* Dark blue for headings to stand out */
     margin: 0;
 }
 
 .center-content h2 {
-    font-size: 1.5em;
-    color: #666;
+    font-size: 1.8em;
+    color: #3949ab; /* Lighter blue for subheadings */
     margin-top: 10px;
 }
 
 table {
     border-collapse: collapse; /* Ensures no gaps between borders */
-    border: 1px solid black; /* Border around the table */
-    margin: auto; /* Horizontally centers the table */
-    position: absolute; /* Enables positioning */
-    top: 50%; /* Centers vertically */
-    left: 50%; /* Centers horizontally */
-    transform: translate(-50%, -50%); /* Adjusts for table's own dimensions */
-    width: auto; /* Removes fixed width, allowing the table to adjust based on content */
-    max-width: 100%; /* Prevents the table from exceeding the viewport width */
+    border: 2px solid #1a237e; /* Dark blue border for emphasis */
+    margin: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: auto;
+    max-width: 90%; /* Ensures table doesn't exceed viewport */
+    background-color: #f3f3f3; /* Neutral background for table */
 }
 
 /* Styling for table cells */
 table td {
-    padding: 8px; /* Padding inside each cell */
-    border: 1px solid black; /* Border around each cell */
-    text-align: center; /* Center align text */
-    vertical-align: middle; /* Vertically align content */
-    white-space: nowrap; /* Prevents wrapping, ensuring cells grow to fit content */
-    box-sizing: border-box; /* Ensures padding and borders are included */
+    padding: 10px; /* Increased padding for better spacing */
+    border: 1px solid #3949ab; /* Lighter blue border for cells */
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+    box-sizing: border-box;
+    font-size: 1em; /* Consistent font size */
 }
 
 /* Alternating row colors */
 table tr:nth-child(odd) {
-    background-color: white; /* White for odd rows */
-}
-table tr:nth-child(even) {
-    background-color: #f2f2f2; /* Light gray for even rows */
+    background-color: #e8eaf6; /* Soft blue for odd rows */
 }
 
-/* Optional: Styling for header row */
+table tr:nth-child(even) {
+    background-color: #ffffff; /* White for even rows */
+}
+
+/* Styling for header row */
 table th {
-    background-color: #fff4e6; /* Light beige background for headers */
+    background-color: #5c6bc0; /* Strong blue for headers */
+    color: white; /* White text for contrast */
     text-align: center;
-    padding: 10px;
-    border: 1px solid black; /* Border around each header cell */
-    white-space: nowrap; /* Prevent wrapping in header cells */
+    padding: 12px;
+    border: 1px solid #3949ab;
+    font-size: 1.2em; /* Slightly larger font for headers */
+    white-space: nowrap;
 }
 
 body {
@@ -88,14 +93,14 @@ body {
 /* Dropdown Links Styled Like Original Links */
 .dropdown-content a {
     text-decoration: none;
-    color: black;
+    color: #212121; /* Dark grey for better readability */
     padding: 12px 16px;
     display: block;
     background: none;
 }
 
 .dropdown-content a:hover {
-    background-color: #f1f1f1;
+    background-color: #eeeeee; /* Light grey hover effect */
 }
 
 /* Remove focus outline for better aesthetics */
@@ -103,21 +108,15 @@ body {
     outline: none;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-}
-
 /* Navbar styles */
 .navbar {
     display: flex;
-    background-color: #333;
+    background-color: #1a237e; /* Dark blue for navbar */
     position: fixed;
     top: 0;
     width: 100%;
     z-index: 1000;
-    padding: 10px 0;
+    padding: 10px 20px;
 }
 
 .dropdown {
@@ -127,20 +126,22 @@ body {
 
 .dropbtn {
     color: white;
-    background-color: #333;
+    background-color: #1a237e;
     border: none;
     padding: 14px 20px;
     cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
 }
 
 .dropbtn:hover {
-    background-color: #575757;
+    background-color: #3949ab; /* Lighter blue for hover */
 }
 
 .dropdown-content {
     display: none;
     position: absolute;
-    background-color: #f9f9f9;
+    background-color: #ffffff;
     box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
     z-index: 1;
     min-width: 160px;
@@ -154,26 +155,26 @@ body {
 }
 
 .dropdown-content a:hover {
-    background-color: #f1f1f1;
+    background-color: #eeeeee;
 }
 
 .dropdown:hover .dropdown-content {
     display: block;
 }
 
-/* To prevent the main content from being hidden under the fixed navbar */
+/* Content Spacing for Navbar */
 .content {
     margin-top: 60px;
     padding: 20px;
 }
 
 .logo {
-    margin-right: 20px; /* Space between the logo and the menu */
-    padding-left: 20px; /* Padding from the left wall */
+    margin-right: 20px;
+    padding-left: 20px;
 }
 
 .logo img {
-    height: 44px; /* Ensures the logo stays aligned with the drop buttons */
-    width: auto; /* Maintains aspect ratio */
-    vertical-align: middle; /* Aligns logo vertically with buttons */
+    height: 44px;
+    width: auto;
+    vertical-align: middle;
 }

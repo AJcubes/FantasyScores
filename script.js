@@ -1,5 +1,4 @@
 let pointsTable = [];
-
 let predictions = {
   "Kunal": {"SRH": 1, "MI": 2, "DC": 3, "CSK": 4, "KKR": 5, "GT": 6, "RCB": 7, "RR": 8, "LSG": 9, "PBKS": 10},
   "Ankit": {"MI": 1, "SRH": 2, "CSK": 3, "KKR": 4, "RCB": 5, "GT": 6, "DC": 7, "LSG": 8, "PBKS": 9, "RR": 10},
@@ -10,7 +9,6 @@ let predictions = {
   "Sid": {"SRH": 1, "DC": 2, "CSK": 3, "PBKS": 4, "MI": 5, "KKR": 6, "RR": 7, "GT": 8, "RCB": 9, "LSG": 10},
   "Vineet": {"MI": 1, "SRH": 2, "KKR": 3, "RCB": 4, "CSK": 5, "GT": 6, "PBKS": 7, "DC": 8, "RR": 9, "LSG": 10}
 };
-
 let playerTotal
 let prediction
 let totals = {};
@@ -205,14 +203,15 @@ async function fetchPointsTable() {
     for (let y = 1; y < pointsTable.length; y++) {
       let prediction = predictions[players[x]][pointsTable[y][0]];
       let score = Math.abs(y - prediction)
-      pointsTable[y][tableWidth + x] = `<b>${(score === 0) ? `<span style="color: #228B22;">${score}</span>` : score}</b>${(score === 0) ? `<span style="color: #228B22;"> (${prediction})</span>` : ` (${prediction})`}`;
+      pointsTable[y][tableWidth + x] = `<span style="display: block; background-color: ${(score === 0) ? '#D4EED1' : 'transparent'};"><b>${score}</b> (${prediction})</span>`
+      ;
     }
   }
   let z = pointsTable.length
   pointsTable[z] = ["", "", "", "", "", "", "","Totals"];
   let totalsColored = Object.values(totals);
-  totalsColored[0] = `<span style="color: #0000CD;">${totalsColored[0]}</span>`
-  totalsColored[totalsColored.length - 1] = `<span style="color: #B22222;">${totalsColored[totalsColored.length - 1]}</span>`
+  totalsColored[0] = `<span style="display: block; background-color: #D6E9F8; color: black;"><b>${totalsColored[0]}</b></span>`
+  totalsColored[totalsColored.length - 1] = `<span style="display: block; background-color: #F8D6D6; color: black;"><b>${totalsColored[totalsColored.length - 1]}</b></span>`
   pointsTable[z] = pointsTable[z].concat(totalsColored);
   console.log("New log for pointsTable: ", pointsTable);
   console.log("New JSON log for pointsTable: ", JSON.stringify(pointsTable));
