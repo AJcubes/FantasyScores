@@ -15,12 +15,16 @@ let totals = {};
 let totalsList
 let players = Object.keys(predictions);
 let waiter = false
+let tableTeamList = [];
 const tableElement = document.getElementById('pointsTable');
 const predictionTable = document.getElementById('predictionTable');
 const title = document.getElementById('title');
 
 (async () => {
   pointsTable = await fetchPointsTable(); // Calls the function to populate the pointsTable variable
+  for (let i = 1; i <= 10; i++) {
+    tableTeamList.push(pointsTable[i][0]);
+  }
   console.log('Points Table:', pointsTable); // Logs the pointsTable variable
   players.forEach((player) => {
     playerTotal = 0;
@@ -55,9 +59,9 @@ function showPrediction(person) {
   console.log(JSON.stringify(totalsList));
   console.log(JSON.stringify(totalsList[person]));
   prediction = [[totalsList[person], "Teams"]]
+  let teamList = Object.keys(predictions[totalsList[person]]);
   for (let i = 0; i < 10; i++) {
-    let teamList = Object.keys(predictions[totalsList[person]]);
-    prediction.push([i + 1, teamList[i]])
+    prediction.push([i + 1, `<span style="display: block; background-color: ${(teamList[i] === tableTeamList[i]) ? '#D4EED1' : 'transparent'};"><b>${teamList[i]}</b></span>`])
   }
   console.log("The final log(down): ", JSON.stringify(prediction));
   convertArrayToTable(prediction, 'predictionTable');
