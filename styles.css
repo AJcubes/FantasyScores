@@ -46,10 +46,8 @@ table {
     border-collapse: collapse; /* Ensures no gaps between borders */
     border: 2px solid #1a237e; /* Dark blue border for emphasis */
     margin: auto;
-    position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
     width: auto;
     max-width: 90%; /* Ensures table doesn't exceed viewport */
     background-color: #f3f3f3; /* Neutral background for table */
