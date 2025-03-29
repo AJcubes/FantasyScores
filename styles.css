@@ -178,3 +178,25 @@ body {
     width: auto;
     vertical-align: middle;
 }
+
+.logo-btn {
+    background: none; /* Removes the white background */
+    border: none; /* Removes the default border */
+    padding: 0; /* Removes any default padding */
+    cursor: pointer; /* Makes it clear the button is clickable */
+}
+
+.logo-btn img {
+    height: 44px; /* Keeps the logo height consistent */
+    width: auto; /* Preserves the aspect ratio */
+    vertical-align: middle; /* Ensures vertical alignment with other elements */
+    background: none; /* Ensures no background around the image */
+}
+
+/* Active button style */
+.active {
+    border-bottom: 2px solid #B3E5FC; /* Light blue with a stronger blue tint */
+    color: #B3E5FC; /* Matches the underline for consistency */
+    font-weight: bold; /* Adds emphasis to the active state */
+    transition: all 0.3s ease; /* Smooth transition for a polished effect */
+}

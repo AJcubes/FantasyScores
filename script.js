@@ -42,19 +42,42 @@ const title = document.getElementById('title');
   waiter = true
 })();
 
-function goHome() {
+function setActive(id) {
+  // Remove "active" class from all top-level buttons
+  const buttons = document.querySelectorAll('.dropbtn');
+  buttons.forEach(btn => btn.classList.remove('active'));
+
+  // Add "active" class to the clicked button
+  document.getElementById(id).classList.add('active');
+}
+
+function setActiveForPredictions() {
+  // Remove "active" class from all top-level buttons
+  const buttons = document.querySelectorAll('.dropbtn');
+  buttons.forEach(btn => btn.classList.remove('active'));
+
+  // Add "active" class to the "Predictions" button
+  const predictionsButton = document.getElementById('predictions');
+  predictionsButton.classList.add('active');
+}
+
+function goHome(id) {
+  console.log(id)
+  setActive(id);
   title.style.display = 'block';
   tableElement.style.display = 'none';
   predictionTable.style.display = 'none';
 }
 
-function showPointsTable() {
+function showPointsTable(id) {
+  setActive(id);
   tableElement.style.display = 'block';
   predictionTable.style.display = 'none';
   title.style.display = 'none';
 }
 
 function showPrediction(person) {
+  setActiveForPredictions()
   prediction = []
   console.log(JSON.stringify(totalsList));
   console.log(JSON.stringify(totalsList[person]));
@@ -222,4 +245,4 @@ async function fetchPointsTable() {
   convertArrayToTable(pointsTable, 'pointsTable');
 })();
 
-goHome()
+goHome('home')

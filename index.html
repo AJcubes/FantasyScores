@@ -12,18 +12,20 @@
 <!-- Link to the external JavaScript file -->
 <div class="navbar">
   <div class="logo">
-    <img src="favicon.png" alt="Logo">
+    <button class="logo-btn" onclick="goHome('home')">
+      <img src="favicon.png" alt="Logo">
+    </button>
   </div>
   <div class="dropdown">
-    <button class="dropbtn" onclick="goHome()">Home</button>
+    <button class="dropbtn" id="home" onclick="goHome('home')">Home</button>
   </div>
   <!-- Points Table -->
   <div class="dropdown">
-    <button class="dropbtn" onclick="showPointsTable()">Points Table</button>
+    <button class="dropbtn" id="pt" onclick="showPointsTable('pt')">Points Table</button>
   </div>
   <!-- Predictions Dropdown -->
   <div class="dropdown">
-    <button class="dropbtn">Predictions</button>
+    <button class="dropbtn" id="predictions">Predictions</button>
     <div class="dropdown-content">
       <a id="1" href="#" onclick="showFirstPrediction()"></a>
       <a id="2" href="#" onclick="showSecondPrediction()"></a>
