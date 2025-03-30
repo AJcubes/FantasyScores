@@ -198,7 +198,3 @@ body {
     font-weight: bold; /* Adds emphasis to the active state */
     transition: all 0.3s ease; /* Smooth transition for a polished effect */
 }
-
-.disable-interaction {
-            pointer-events: none; /* Disables clicks, hovers, etc. */
-        }
