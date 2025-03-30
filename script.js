@@ -61,30 +61,30 @@ function setActiveForPredictions() {
   predictionsButton.classList.add('active');
 }
 
+function animate(element) {
+  document.body.classList.add("disable-interaction");
+  element.style.display = 'block';
+  void element.offsetWidth; // Trigger reflow to reset the animation
+  element.classList.add("animate__animated", "animate__fadeIn");
+  element.addEventListener("animationend", () => {
+    elemeny.classList.remove("animate__animated", "animate__fadeIn");
+    document.body.classList.remove("disable-interaction");
+    console.log("Animation ended successfully!");
+  });
+}
+
 function goHome(id) {
   setActive(id);
   tableElement.style.display = 'none';
   predictionTable.style.display = 'none';
-  title.style.display = 'block';
-  void title.offsetWidth; // Trigger reflow to reset the animation
-  title.classList.add("animate__animated", "animate__fadeIn");
-  title.addEventListener("animationend", () => {
-    title.classList.remove("animate__animated", "animate__fadeIn");
-    console.log("Animation ended successfully!");
-  });
+  animate(title);
 }
 
 function showPointsTable(id) {
   setActive(id);
   predictionTable.style.display = 'none';
   title.style.display = 'none';
-  tableElement.style.display = 'block';
-  void tableElement.offsetWidth; // Trigger reflow to reset the animation
-  tableElement.classList.add("animate__animated", "animate__fadeIn");
-  tableElement.addEventListener("animationend", () => {
-    tableElement.classList.remove("animate__animated", "animate__fadeIn");
-    console.log("Animation ended successfully!");
-  });
+  animate(tableElement);
 }
 
 function showPrediction(person) {
@@ -101,13 +101,7 @@ function showPrediction(person) {
   convertArrayToTable(prediction, 'predictionTable');
   tableElement.style.display = 'none';
   title.style.display = 'none';
-  predictionTable.style.display = 'block';
-  void predictionTable.offsetWidth; // Trigger reflow to reset the animation
-  predictionTable.classList.add("animate__animated", "animate__fadeIn");
-  predictionTable.addEventListener("animationend", () => {
-    predictionTable.classList.remove("animate__animated", "animate__fadeIn");
-    console.log("Animation ended successfully!");
-  });
+  animate(predictionTable);
 }
 
 function showFirstPrediction() {
