@@ -104,37 +104,6 @@ function showPrediction(person) {
   animate(predictionTable);
 }
 
-function showFirstPrediction() {
-  showPrediction(0);
-}
-
-function showSecondPrediction() {
-  showPrediction(1);
-}
-
-function showThirdPrediction() {
-  showPrediction(2);
-}
-
-function showFourthPrediction() {
-  showPrediction(3);
-}
-
-function showFifthPrediction() {
-  showPrediction(4);
-}
-
-function showSixthPrediction() {
-  showPrediction(5);
-}
-
-function showSeventhPrediction() {
-  showPrediction(6);
-}
-
-function showEighthPrediction() {
-  showPrediction(7);
-}
 
 // Function to convert a JavaScript array to a table
 function convertArrayToTable(array, tableId) {
