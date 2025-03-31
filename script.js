@@ -18,6 +18,7 @@ let waiter = false
 let tableTeamList = [];
 let globalTableId = '';
 let globalFileName = '';
+let touchscreen = false;
 const tableElement = document.getElementById('pointsTable');
 const predictionTable = document.getElementById('predictionTable');
 const title = document.getElementById('title');
@@ -351,4 +352,13 @@ async function fetchPointsTable() {
   convertArrayToTable(pointsTable, 'pointsTable');
 })();
 
-goHome('home')
+function detectInputDevice() {
+  if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
+    touchscreen = true;
+  }
+  console.log("Touchscreen? ", touchscreen);
+}
+
+detectInputDevice();
+
+goHome('home');
