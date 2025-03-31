@@ -42,6 +42,83 @@ const title = document.getElementById('title');
   waiter = true
 })();
 
+function exportTable(tableId, fullFileName) {
+  const table = document.querySelector(`#${tableId}`);
+
+  // Check if the table exists
+  if (!table) {
+    console.error(`Table with ID "${tableId}" not found.`);
+    return;
+  }
+
+  // Validate file name
+  if (!fullFileName || !fullFileName.includes(".")) {
+    console.error("Invalid file name. Please provide a name with a valid extension (e.g., 'table.csv').");
+    return;
+  }
+
+  // Parse file name and extension
+  const fileParts = fullFileName.split(".");
+  const fileName = fileParts.slice(0, -1).join(".");
+  const fileType = fileParts[fileParts.length - 1].toLowerCase();
+
+  // Supported file types
+  const validFileTypes = ["csv", "png", "jpg", "jpeg", "xlsx", "pdf", "json"];
+  if (!validFileTypes.includes(fileType)) {
+    console.error(`Unsupported file type: ${fileType}. Supported types are: ${validFileTypes.join(", ")}`);
+    return;
+  }
+
+  // Perform export based on file type
+  if (fileType === "csv") {
+    const rows = table.querySelectorAll("tr");
+    let csvContent = "";
+    rows.forEach(row => {
+      const cols = row.querySelectorAll("td, th");
+      csvContent += Array.from(cols).map(col => col.textContent).join(",") + "\n";
+    });
+    const blob = new Blob([csvContent], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${fileName}.csv`;
+    link.click();
+  } else if (fileType === "png" || fileType === "jpg" || fileType === "jpeg") {
+    const imageType = fileType === "png" ? "image/png" : "image/jpeg";
+    html2canvas(table).then(canvas => {
+      const link = document.createElement("a");
+      link.href = canvas.toDataURL(imageType);
+      link.download = `${fileName}.${fileType}`;
+      link.click();
+    });
+  } else if (fileType === "xlsx") {
+    const wb = XLSX.utils.table_to_book(table, { sheet: "Sheet1" });
+    XLSX.writeFile(wb, `${fileName}.xlsx`);
+  } else if (fileType === "pdf") {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    doc.autoTable({ html: table });
+    doc.save(`${fileName}.pdf`);
+  } else if (fileType === "json") {
+    const rows = table.querySelectorAll("tr");
+    const data = [];
+    const headers = Array.from(rows[0].querySelectorAll("th")).map(th => th.textContent);
+    rows.forEach((row, index) => {
+      if (index === 0) return; // Skip the header row
+      const cells = Array.from(row.querySelectorAll("td"));
+      const rowData = {};
+      headers.forEach((header, i) => rowData[header] = cells[i].textContent);
+      data.push(rowData);
+    });
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${fileName}.json`;
+    link.click();
+  }
+}
+
 function setActive(id) {
   // Remove "active" class from all top-level buttons
   const buttons = document.querySelectorAll('.dropbtn');
@@ -210,19 +287,22 @@ async function fetchPointsTable() {
     for (let y = 1; y < pointsTable.length; y++) {
       let prediction = predictions[players[x]][pointsTable[y][0]];
       let score = Math.abs(y - prediction)
-      pointsTable[y][tableWidth + x] = `<span style="display: block; background-color: ${(score === 0) ? '#D4EED1' : (score === 9) ? '#FFE4B5' : 'transparent'};"><b>${score}</b> (${prediction})</span>`
-
+      pointsTable[y][tableWidth + x] = `<span style="display: block; background-color: ${(score === 0) ? '#D4EED1' : 'transparent'};"><b>${score}</b> (${prediction})</span>`
       ;
     }
   }
-  let z = pointsTable.length
-  pointsTable[z] = ["", "", "", "", "", "", "","Totals"];
+  let tableLength = pointsTable.length
+  pointsTable[tableLength] = ["", "", "", "", "", "", "", "", "Totals"];
   let totalsColored = Object.values(totals);
   totalsColored[0] = `<span style="display: block; background-color: #D6E9F8; color: black;"><b>${totalsColored[0]}</b></span>`
   totalsColored[totalsColored.length - 1] = `<span style="display: block; background-color: #F8D6D6; color: black;"><b>${totalsColored[totalsColored.length - 1]}</b></span>`
-  pointsTable[z] = pointsTable[z].concat(totalsColored);
+  pointsTable[tableLength] = pointsTable[tableLength].concat(totalsColored);
   console.log("New log for pointsTable: ", pointsTable);
   console.log("New JSON log for pointsTable: ", JSON.stringify(pointsTable));
+  pointsTable[0].splice(0, 0, "Rank")
+  for (let i = 1; i < pointsTable.length - 1; i++) {
+    pointsTable[i].splice(0, 0, i)
+  }
   convertArrayToTable(pointsTable, 'pointsTable');
 })();
 
