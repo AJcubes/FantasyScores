@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8">
   <title>Fantasy Scores - IPL Predictions League</title>
   <!-- Link to the external CSS file -->
   <link rel="stylesheet" href="styles.css">
@@ -46,7 +47,7 @@
     <button class="dropbtn">Export Current Table</button>
     <div class="dropdown-content">
       <div class="nested-dropdown">
-        <a>Export as Image</a>
+        <a>Export as Image ▶</a>
         <div class="nested-dropdown-content">
           <a href="#" onclick="exportTable('jpg')">JPEG File</a>
           <a href="#" onclick="exportTable('pdf')">PDF File</a>
@@ -54,7 +55,7 @@
         </div>
       </div>
       <div class="nested-dropdown">
-        <a>Export as Data/Text</a>
+        <a>Export as Data/Text ▶</a>
         <div class="nested-dropdown-content">
           <a href="#" onclick="exportTable('csv')">CSV File</a>
           <a href="#" onclick="exportTable('json')">JSON File</a>
@@ -70,3 +71,4 @@
 </div>
 <script src="script.js"></script>
 </body>
+</html>

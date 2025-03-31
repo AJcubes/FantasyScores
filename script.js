@@ -116,8 +116,7 @@ function exportTable(fileExtension) {
       const rowData = {};
 
       headers.forEach((header, i) => {
-        const cellValue = cells[i] ? cells[i].textContent.trim() : null;
-        rowData[header] = cellValue;
+        rowData[header] = cells[i] ? cells[i].textContent.trim() : null;
       });
 
       // Add rowData to data array only if it contains values
