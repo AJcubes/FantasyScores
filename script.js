@@ -16,9 +16,12 @@ let totalsList
 let players = Object.keys(predictions);
 let waiter = false
 let tableTeamList = [];
+let globalTableId = '';
+let globalFileName = '';
 const tableElement = document.getElementById('pointsTable');
 const predictionTable = document.getElementById('predictionTable');
 const title = document.getElementById('title');
+const exportElement = document.getElementById('export');
 
 (async () => {
   pointsTable = await fetchPointsTable(); // Calls the function to populate the pointsTable variable
@@ -42,35 +45,21 @@ const title = document.getElementById('title');
   waiter = true
 })();
 
-function exportTable(tableId, fullFileName) {
-  const table = document.querySelector(`#${tableId}`);
-
-  // Check if the table exists
+function exportTable(fileExtension) {
+  const table = document.querySelector(`#${globalTableId}`);
   if (!table) {
-    console.error(`Table with ID "${tableId}" not found.`);
+    console.error(`Table with ID "${globalTableId}" not found.`);
     return;
   }
 
-  // Validate file name
-  if (!fullFileName || !fullFileName.includes(".")) {
-    console.error("Invalid file name. Please provide a name with a valid extension (e.g., 'table.csv').");
+  const fullFileName = `${globalFileName}.${fileExtension}`;
+  if (!fileExtension) {
+    console.error("No file extension specified.");
     return;
   }
 
-  // Parse file name and extension
-  const fileParts = fullFileName.split(".");
-  const fileName = fileParts.slice(0, -1).join(".");
-  const fileType = fileParts[fileParts.length - 1].toLowerCase();
-
-  // Supported file types
-  const validFileTypes = ["csv", "png", "jpg", "jpeg", "xlsx", "pdf", "json"];
-  if (!validFileTypes.includes(fileType)) {
-    console.error(`Unsupported file type: ${fileType}. Supported types are: ${validFileTypes.join(", ")}`);
-    return;
-  }
-
-  // Perform export based on file type
-  if (fileType === "csv") {
+  // Perform export based on file extension
+  if (fileExtension === "csv") {
     const rows = table.querySelectorAll("tr");
     let csvContent = "";
     rows.forEach(row => {
@@ -81,48 +70,84 @@ function exportTable(tableId, fullFileName) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `${fileName}.csv`;
+    link.download = fullFileName;
     link.click();
-  } else if (fileType === "png" || fileType === "jpg" || fileType === "jpeg") {
-    const imageType = fileType === "png" ? "image/png" : "image/jpeg";
+  } else if (fileExtension === "png" || fileExtension === "jpg") {
+    const imageType = fileExtension === "png" ? "image/png" : "image/jpeg";
     html2canvas(table).then(canvas => {
       const link = document.createElement("a");
       link.href = canvas.toDataURL(imageType);
-      link.download = `${fileName}.${fileType}`;
+      link.download = fullFileName;
       link.click();
     });
-  } else if (fileType === "xlsx") {
+  } else if (fileExtension === "xlsx") {
     const wb = XLSX.utils.table_to_book(table, { sheet: "Sheet1" });
-    XLSX.writeFile(wb, `${fileName}.xlsx`);
-  } else if (fileType === "pdf") {
+    XLSX.writeFile(wb, fullFileName);
+  } else if (fileExtension === "pdf") {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF();
     doc.autoTable({ html: table });
-    doc.save(`${fileName}.pdf`);
-  } else if (fileType === "json") {
+    doc.save(fullFileName);
+  } else if (fileExtension === "json") {
     const rows = table.querySelectorAll("tr");
     const data = [];
-    const headers = Array.from(rows[0].querySelectorAll("th")).map(th => th.textContent);
+
+    if (rows.length === 0) {
+      console.error("No rows found in the table!");
+      return; // Exit if no rows are found
+    }
+
+    console.log("Found rows:", rows.length);
+
+    // Extract table headers for keys
+    const headers = Array.from(rows[0].querySelectorAll("th")).map(th => th.textContent.trim());
+
+    if (headers.length === 0) {
+      console.error("No headers found in the table!");
+      return; // Exit if no headers are found
+    }
+
+    console.log("Extracted headers:", headers);
+
+    // Loop through all rows (skip header row)
     rows.forEach((row, index) => {
       if (index === 0) return; // Skip the header row
       const cells = Array.from(row.querySelectorAll("td"));
       const rowData = {};
-      headers.forEach((header, i) => rowData[header] = cells[i].textContent);
-      data.push(rowData);
+
+      headers.forEach((header, i) => {
+        const cellValue = cells[i] ? cells[i].textContent.trim() : null;
+        rowData[header] = cellValue;
+      });
+
+      // Add rowData to data array only if it contains values
+      if (Object.keys(rowData).length > 0 && Object.values(rowData).some(value => value !== null)) {
+        data.push(rowData);
+      }
     });
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${fileName}.json`;
-    link.click();
+
+    if (data.length === 0) {
+      console.warn("All rows were empty or null!");
+    }
+
+    console.log("Exported data:", data);
+
+    // Convert to JSON and trigger download
+    const jsonBlob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const jsonUrl = URL.createObjectURL(jsonBlob);
+    const jsonLink = document.createElement("a");
+    jsonLink.href = jsonUrl;
+    jsonLink.download = fullFileName;
+    jsonLink.click();
   }
+
 }
 
 function setActive(id) {
   // Remove "active" class from all top-level buttons
   const buttons = document.querySelectorAll('.dropbtn');
   buttons.forEach(btn => btn.classList.remove('active'));
+  document.getElementById('predictions').classList.remove('active');
 
   // Add "active" class to the clicked button
   document.getElementById(id).classList.add('active');
@@ -152,6 +177,8 @@ function animate(element) {
 
 function goHome(id) {
   setActive(id);
+  globalFileName = globalTableId = '';
+  exportElement.style.display = 'none';
   tableElement.style.display = 'none';
   predictionTable.style.display = 'none';
   animate(title);
@@ -159,13 +186,15 @@ function goHome(id) {
 
 function showPointsTable(id) {
   setActive(id);
+  globalTableId = 'pointsTable';
+  globalFileName = 'Points Table';
+  exportElement.style.display = 'block';
   predictionTable.style.display = 'none';
   title.style.display = 'none';
   animate(tableElement);
 }
 
 function showPrediction(person) {
-  setActiveForPredictions()
   prediction = []
   console.log(JSON.stringify(totalsList));
   console.log(JSON.stringify(totalsList[person]));
@@ -176,6 +205,10 @@ function showPrediction(person) {
   }
   console.log("The final log(down): ", JSON.stringify(prediction));
   convertArrayToTable(prediction, 'predictionTable');
+  setActiveForPredictions()
+  globalTableId = 'predictionTable';
+  globalFileName = `${totalsList[person]}'s Prediction Table`;
+  exportElement.style.display = 'block';
   tableElement.style.display = 'none';
   title.style.display = 'none';
   animate(predictionTable);
@@ -186,14 +219,26 @@ function showPrediction(person) {
 function convertArrayToTable(array, tableId) {
   const table = document.getElementById(tableId);
 
-  for (let row of table.rows) {
-    // Delete all cells in the current row
-    while (row.cells.length > 0) {
-      row.deleteCell(0);
-    }
+  // Clear existing rows in the table
+  while (table.rows.length > 0) {
+    table.deleteRow(0);
   }
 
-  array.forEach(rowData => {
+  // Create header row using the first sub-array
+  const headerRowData = array[0];
+  const headerRow = document.createElement('tr'); // Create a new row
+
+  headerRowData.forEach(header => {
+    const headerCell = document.createElement('th'); // Create a header cell
+    headerCell.innerHTML = header; // Add header text
+    headerRow.appendChild(headerCell); // Append header cell to the row
+  });
+
+  table.appendChild(headerRow); // Append header row to the table
+
+  // Create data rows using the remaining sub-arrays
+  const dataRows = array.slice(1); // Remove the first sub-array (headers)
+  dataRows.forEach(rowData => {
     const row = document.createElement('tr'); // Create a new row
 
     rowData.forEach(cellData => {
@@ -205,6 +250,7 @@ function convertArrayToTable(array, tableId) {
     table.appendChild(row); // Append the row to the table
   });
 }
+
 
 async function fetchPointsTable() {
   const proxyUrl = '/.netlify/functions/proxy'; // Proxy endpoint hosted on Netlify

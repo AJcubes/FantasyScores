@@ -29,8 +29,8 @@
     <button class="dropbtn" id="pt" onclick="showPointsTable('pt')">Points Table</button>
   </div>
   <!-- Predictions Dropdown -->
-  <div class="dropdown">
-    <button class="dropbtn" id="predictions">Predictions</button>
+  <div class="dropdown" id="predictions">
+    <button class="dropbtn">Predictions</button>
     <div class="dropdown-content">
       <a id="1" href="#" onclick="showPrediction(0)"></a>
       <a id="2" href="#" onclick="showPrediction(1)"></a>
@@ -40,6 +40,27 @@
       <a id="6" href="#" onclick="showPrediction(5)"></a>
       <a id="7" href="#" onclick="showPrediction(6)"></a>
       <a id="8" href="#" onclick="showPrediction(7)"></a>
+    </div>
+  </div>
+  <div class="dropdown" id="export">
+    <button class="dropbtn">Export Current Table</button>
+    <div class="dropdown-content">
+      <div class="nested-dropdown">
+        <a>Export as Image</a>
+        <div class="nested-dropdown-content">
+          <a href="#" onclick="exportTable('jpg')">JPEG File</a>
+          <a href="#" onclick="exportTable('pdf')">PDF File</a>
+          <a href="#" onclick="exportTable('png')">PNG File</a>
+        </div>
+      </div>
+      <div class="nested-dropdown">
+        <a>Export as Data/Text</a>
+        <div class="nested-dropdown-content">
+          <a href="#" onclick="exportTable('csv')">CSV File</a>
+          <a href="#" onclick="exportTable('json')">JSON File</a>
+          <a href="#" onclick="exportTable('xlsx')">XLSX (Excel) File</a>
+        </div>
+      </div>
     </div>
   </div>
 </div>
