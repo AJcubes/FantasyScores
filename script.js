@@ -18,7 +18,6 @@ let waiter = false
 let tableTeamList = [];
 let globalTableId = '';
 let globalFileName = '';
-let touchscreen = false;
 const tableElement = document.getElementById('pointsTable');
 const predictionTable = document.getElementById('predictionTable');
 const title = document.getElementById('title');
@@ -117,7 +116,8 @@ function exportTable(fileExtension) {
       const rowData = {};
 
       headers.forEach((header, i) => {
-        rowData[header] = cells[i] ? cells[i].textContent.trim() : null;
+        const cellValue = cells[i] ? cells[i].textContent.trim() : null;
+        rowData[header] = cellValue;
       });
 
       // Add rowData to data array only if it contains values
@@ -177,6 +177,7 @@ function animate(element) {
 
 function goHome(id) {
   setActive(id);
+  document.getElementById('news-font').style.display = 'none';
   globalFileName = globalTableId = '';
   exportElement.style.display = 'none';
   tableElement.style.display = 'none';
@@ -186,12 +187,16 @@ function goHome(id) {
 
 function showPointsTable(id) {
   setActive(id);
+  document.getElementById('news-font').style.display = 'block';
   globalTableId = 'pointsTable';
   globalFileName = 'Points Table';
   exportElement.style.display = 'block';
   predictionTable.style.display = 'none';
   title.style.display = 'none';
   animate(tableElement);
+  setTimeout(function () {
+    document.getElementById('news-font').textContent = "Surprise: April Fool's!";
+  }, 3000);
 }
 
 function showPrediction(person) {
@@ -206,6 +211,7 @@ function showPrediction(person) {
   console.log("The final log(down): ", JSON.stringify(prediction));
   convertArrayToTable(prediction, 'predictionTable');
   setActiveForPredictions()
+  document.getElementById('news-font').style.display = 'none';
   globalTableId = 'predictionTable';
   globalFileName = `${totalsList[person]}'s Prediction Table`;
   exportElement.style.display = 'block';
@@ -352,13 +358,4 @@ async function fetchPointsTable() {
   convertArrayToTable(pointsTable, 'pointsTable');
 })();
 
-function detectInputDevice() {
-  if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
-    touchscreen = true;
-  }
-  console.log("Touchscreen? ", touchscreen);
-}
-
-detectInputDevice();
-
-goHome('home');
+goHome('home')

@@ -13,62 +13,67 @@
   <link rel="icon" href="favicon.png" type="image/png">
 </head>
 <body>
-<table id="pointsTable" style="display: none;"></table>
-<table id="predictionTable" style="display: none;"></table>
-<!-- Link to the external JavaScript file -->
-<div class="navbar">
-  <div class="logo">
-    <button class="logo-btn" onclick="goHome('home')">
-      <img src="favicon.png" alt="Logo">
-    </button>
-  </div>
-  <div class="dropdown">
-    <button class="dropbtn" id="home" onclick="goHome('home')">Home</button>
-  </div>
-  <!-- Points Table -->
-  <div class="dropdown">
-    <button class="dropbtn" id="pt" onclick="showPointsTable('pt')">Points Table</button>
-  </div>
-  <!-- Predictions Dropdown -->
-  <div class="dropdown" id="predictions">
-    <button class="dropbtn">Predictions</button>
-    <div class="dropdown-content">
-      <a id="1" href="#" onclick="showPrediction(0)"></a>
-      <a id="2" href="#" onclick="showPrediction(1)"></a>
-      <a id="3" href="#" onclick="showPrediction(2)"></a>
-      <a id="4" href="#" onclick="showPrediction(3)"></a>
-      <a id="5" href="#" onclick="showPrediction(4)"></a>
-      <a id="6" href="#" onclick="showPrediction(5)"></a>
-      <a id="7" href="#" onclick="showPrediction(6)"></a>
-      <a id="8" href="#" onclick="showPrediction(7)"></a>
+<header class="news-font" id="news-font">
+  <strong>Breaking News: Jasprit Bumrah Back in Action for the Season - Fans Rejoice!</strong>
+</header>
+<div class="content">
+  <table id="pointsTable" style="display: none;"></table>
+  <table id="predictionTable" style="display: none;"></table>
+  <!-- Link to the external JavaScript file -->
+  <div class="navbar">
+    <div class="logo">
+      <button class="logo-btn" onclick="goHome('home')">
+        <img src="favicon.png" alt="Logo">
+      </button>
     </div>
-  </div>
-  <div class="dropdown" id="export">
-    <button class="dropbtn">Export Current Table</button>
-    <div class="dropdown-content">
-      <div class="nested-dropdown">
-        <a>Export as Image ▶</a>
-        <div class="nested-dropdown-content">
-          <a href="#" onclick="exportTable('jpg')">JPEG File</a>
-          <a href="#" onclick="exportTable('pdf')">PDF File</a>
-          <a href="#" onclick="exportTable('png')">PNG File</a>
-        </div>
-      </div>
-      <div class="nested-dropdown">
-        <a>Export as Data/Text ▶</a>
-        <div class="nested-dropdown-content">
-          <a href="#" onclick="exportTable('csv')">CSV File</a>
-          <a href="#" onclick="exportTable('json')">JSON File</a>
-          <a href="#" onclick="exportTable('xlsx')">XLSX (Excel) File</a>
-        </div>
+    <div class="dropdown">
+      <button class="dropbtn" id="home" onclick="goHome('home')">Home</button>
+    </div>
+    <!-- Points Table -->
+    <div class="dropdown">
+      <button class="dropbtn" id="pt" onclick="showPointsTable('pt')">Points Table</button>
+    </div>
+    <!-- Predictions Dropdown -->
+    <div class="dropdown" id="predictions">
+      <button class="dropbtn">Predictions</button>
+      <div class="dropdown-content">
+        <a id="1" href="#" onclick="showPrediction(0)"></a>
+        <a id="2" href="#" onclick="showPrediction(1)"></a>
+        <a id="3" href="#" onclick="showPrediction(2)"></a>
+        <a id="4" href="#" onclick="showPrediction(3)"></a>
+        <a id="5" href="#" onclick="showPrediction(4)"></a>
+        <a id="6" href="#" onclick="showPrediction(5)"></a>
+        <a id="7" href="#" onclick="showPrediction(6)"></a>
+        <a id="8" href="#" onclick="showPrediction(7)"></a>
       </div>
     </div>
+    <div class="dropdown" id="export">
+      <button class="dropbtn">Export Current Table</button>
+      <div class="dropdown-content">
+        <div class="nested-dropdown">
+          <a>Export as Image ▶</a>
+          <div class="nested-dropdown-content">
+            <a href="#" onclick="exportTable('jpg')">JPEG File</a>
+            <a href="#" onclick="exportTable('pdf')">PDF File</a>
+            <a href="#" onclick="exportTable('png')">PNG File</a>
+          </div>
+        </div>
+        <div class="nested-dropdown">
+          <a>Export as Data/Text ▶</a>
+          <div class="nested-dropdown-content">
+            <a href="#" onclick="exportTable('csv')">CSV File</a>
+            <a href="#" onclick="exportTable('json')">JSON File</a>
+            <a href="#" onclick="exportTable('xlsx')">XLSX (Excel) File</a>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-</div>
-<div id="title" class="center-content">
-  <h1>Fantasy Scores - IPL Predictions League</h1>
-  <h2>Points Tables and Predictions</h2>
-</div>
+  <div id="title" class="center-content">
+    <h1>Fantasy Scores - IPL Predictions League</h1>
+    <h2>Points Tables and Predictions</h2>
+  </div>
 <script src="script.js"></script>
+</div>
 </body>
 </html>

@@ -1,18 +1,21 @@
-/* Styling for the table */
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin: 0;
-    padding: 20px;
+    padding: 0; /* Removes default padding to avoid conflicts */
     background-image: url('background.png');
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
     background-attachment: fixed;
     position: relative;
-    display: flex;
     height: 100vh; /* Full height of the viewport */
+}
+
+.content {
+    display: flex;
     justify-content: center;
     align-items: center;
+    height: calc(100vh - 100px); /* Adjust for header height */
 }
 
 .center-content {
@@ -208,4 +211,21 @@ table th {
     color: #B3E5FC;
     font-weight: bold;
     transition: all 0.3s ease;
+}
+
+.news-font {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 46px; /* Creates an impactful headline size */
+    line-height: 1.5; /* Ensures good readability */
+    font-weight: normal; /* Keeps it elegant */
+    letter-spacing: 0.5px; /* Adds slight spacing for clarity */
+    font-style: italic; /* Dramatic italics for newsworthy effect */
+    color: #1a237e; /* Bold dark blue for a classic news feel */
+    text-align: center; /* Centers the text */
+    padding: 20px; /* Adds padding inside the header */
+    margin-top: 50px; /* Ensures the header starts 50px from the top */
+    margin-bottom: 20px; /* Adds spacing below the header */
+    background-color: #f1f1f1; /* Optional background for visibility */
+    border-bottom: 2px solid #1a237e; /* Adds a solid underline */
+    box-sizing: border-box; /* Ensures padding is included in height/width */
 }
