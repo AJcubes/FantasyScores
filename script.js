@@ -194,10 +194,8 @@ function showPointsTable(id) {
   title.style.display = 'none';
   animate(tableElement);
   document.getElementById('news-font').style.display = 'block';
-  document.getElementById('news-font').scrollIntoView();
   setTimeout(function () {
     document.getElementById('news-font').innerHTML = "<strong>Surprise: April Fool's!</strong>";
-    document.getElementById('news-font').scrollIntoView();
   }, 3000);
 }
 
