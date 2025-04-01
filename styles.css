@@ -39,6 +39,7 @@ table {
     border: 2px solid #1a237e; /* Deep blue for strong table borders */
     margin: auto;
     background-color: #f4f8ff; /* Very light blue for subtle contrast */
+    max-width: 100%;
 }
 
 /* Styling for table cells */
