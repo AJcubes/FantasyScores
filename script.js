@@ -196,7 +196,8 @@ function showPointsTable(id) {
   document.getElementById('news-font').style.display = 'block';
   setTimeout(function () {
     document.getElementById('news-font').innerHTML = "<strong>Surprise: April Fool's!</strong>";
-  }, 3000);
+    document.getElementById('news-font').scrollIntoView();
+  }, 5000);
 }
 
 function showPrediction(person) {
