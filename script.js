@@ -187,15 +187,17 @@ function goHome(id) {
 
 function showPointsTable(id) {
   setActive(id);
-  document.getElementById('news-font').style.display = 'block';
   globalTableId = 'pointsTable';
   globalFileName = 'Points Table';
   exportElement.style.display = 'block';
   predictionTable.style.display = 'none';
   title.style.display = 'none';
   animate(tableElement);
+  document.getElementById('news-font').style.display = 'block';
+  document.getElementById('news-font').scrollIntoView();
   setTimeout(function () {
     document.getElementById('news-font').innerHTML = "<strong>Surprise: April Fool's!</strong>";
+    document.getElementById('news-font').scrollIntoView();
   }, 3000);
 }
 
