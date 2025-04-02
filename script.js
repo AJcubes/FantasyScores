@@ -333,8 +333,7 @@ async function fetchPointsTable() {
     for (let y = 1; y < pointsTable.length; y++) {
       let prediction = predictions[players[x]][pointsTable[y][0]];
       let score = Math.abs(y - prediction)
-      pointsTable[y][tableWidth + x] = `<span style="display: block; background-color: ${(score === 0) ? '#D4EED1' : 'transparent'};"><b>${score}</b> (${prediction})</span>`
-      ;
+      pointsTable[y][tableWidth + x] = `<span style="display: block; background-color: ${(score === 0) ? '#D4EED1' : (score === 9) ? '#FFE4B5' : 'transparent'};"><b>${score}</b> (${prediction})</span>`;
     }
   }
   let tableLength = pointsTable.length
