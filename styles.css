@@ -96,6 +96,7 @@ table th {
     background-color: #1a237e; /* Consistent deep blue */
     position: fixed;
     top: 0;
+    left: 0;
     width: 100%;
     z-index: 1000;
     padding: 10px 20px;
