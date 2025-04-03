@@ -201,7 +201,8 @@ function showPrediction(person) {
   prediction = [[totalsList[person], "Teams"]]
   let teamList = Object.keys(predictions[totalsList[person]]);
   for (let i = 0; i < 10; i++) {
-    prediction.push([i + 1, `<span style="display: block; background-color: ${(teamList[i] === tableTeamList[i]) ? '#D4EED1' : 'transparent'};"><b>${teamList[i]}</b></span>`])
+    let score = Math.abs(i - tableTeamList.indexOf(teamList[i]))
+    prediction.push([i + 1, `<span style="display: block; background-color: ${(score === 0) ? '#D4EED1' : (score === 9) ? '#FFE4B5' : 'transparent'};"><b>${teamList[i]}</b></span>`])
   }
   console.log("The final log(down): ", JSON.stringify(prediction));
   convertArrayToTable(prediction, 'predictionTable');
@@ -313,10 +314,15 @@ async function fetchPointsTable() {
     });
 
     console.log('Final sorted table:', table); // Log the final table
+    const formattedTime = new Date().toLocaleString('en-US', { month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: 'numeric', hour12: true });
+    localStorage.setItem('ArchivedStorage', `${formattedTime}|${JSON.stringify(table)}`);
     return table; // Return the formatted table
   } catch (error) {
     console.error('Error fetching points table:', error); // Log the error
-    return []; // Return an empty table on error
+    const data = localStorage.getItem('ArchivedStorage');
+    const [timeData, tableData] = data.split("|");
+    alert(`Using Standings Data from '${timeData}'`);
+    return JSON.parse(tableData); // Return an empty table on error
   }
 }
 
@@ -333,7 +339,8 @@ async function fetchPointsTable() {
     for (let y = 1; y < pointsTable.length; y++) {
       let prediction = predictions[players[x]][pointsTable[y][0]];
       let score = Math.abs(y - prediction)
-      pointsTable[y][tableWidth + x] = `<span style="display: block; background-color: ${(score === 0) ? '#D4EED1' : (score === 9) ? '#FFE4B5' : 'transparent'};"><b>${score}</b> (${prediction})</span>`;
+      pointsTable[y][tableWidth + x] = `<span style="display: block; background-color: ${(score === 0) ? '#D4EED1' : (score === 9) ? '#FFE4B5' : 'transparent'};"><b>${score}</b> (${prediction})</span>`
+      ;
     }
   }
   let tableLength = pointsTable.length
@@ -359,8 +366,8 @@ function __init__() {
   }
   console.log("Touchscreen? ", touchscreen);
   goHome('home');
-//  document.getElementById('desktop').style.display = 'none';
-//  document.getElementById('mobile').style.display = 'block';
+  document.getElementById('desktop').style.display = 'none';
+  document.getElementById('mobile').style.display = 'block';
 
 }
 
