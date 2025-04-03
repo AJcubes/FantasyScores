@@ -366,8 +366,8 @@ function __init__() {
   }
   console.log("Touchscreen? ", touchscreen);
   goHome('home');
-  document.getElementById('desktop').style.display = 'none';
-  document.getElementById('mobile').style.display = 'block';
+//  document.getElementById('desktop').style.display = 'none';
+//  document.getElementById('mobile').style.display = 'block';
 
 }
 
