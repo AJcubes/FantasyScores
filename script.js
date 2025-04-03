@@ -344,7 +344,7 @@ async function fetchPointsTable() {
     }
   }
   let tableLength = pointsTable.length
-  pointsTable[tableLength] = ["", "", "", "", "", "", "", "", "Totals"];
+  pointsTable[tableLength] = ["", "", "", "", "", "", "", "", "Total"];
   let totalsColored = Object.values(totals);
   totalsColored[0] = `<span style="display: block; background-color: #D6E9F8; color: black;"><b>${totalsColored[0]}</b></span>`
   totalsColored[totalsColored.length - 1] = `<span style="display: block; background-color: #F8D6D6; color: black;"><b>${totalsColored[totalsColored.length - 1]}</b></span>`
