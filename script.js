@@ -346,8 +346,18 @@ async function fetchPointsTable() {
   let tableLength = pointsTable.length
   pointsTable[tableLength] = ["", "", "", "", "", "", "", "", "Total"];
   let totalsColored = Object.values(totals);
-  totalsColored[0] = `<span style="display: block; background-color: #D6E9F8; color: black;"><b>${totalsColored[0]}</b></span>`
-  totalsColored[totalsColored.length - 1] = `<span style="display: block; background-color: #F8D6D6; color: black;"><b>${totalsColored[totalsColored.length - 1]}</b></span>`
+  let i = 0;
+  let lowest = totalsColored[i];
+  while (totalsColored[i] === lowest) {
+    totalsColored[i] = `<span style="display: block; background-color: #D6E9F8; color: black;"><b>${totalsColored[i]}</b></span>`
+    i += 1;
+  }
+  let j = totalsColored.length - 1
+  let highest = totalsColored[j]
+  while (totalsColored[j] === highest) {
+    totalsColored[j] = `<span style="display: block; background-color: #F8D6D6; color: black;"><b>${totalsColored[j]}</b></span>`
+    j -= 1;
+  }
   pointsTable[tableLength] = pointsTable[tableLength].concat(totalsColored);
   console.log("New log for pointsTable: ", pointsTable);
   console.log("New JSON log for pointsTable: ", JSON.stringify(pointsTable));
