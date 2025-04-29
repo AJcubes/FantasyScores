@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 @@ -2,7 +2,7 @@
  <html lang="en">
  <head>
@@ -113,3 +114,91 @@
  <script src="script.js"></script>
  </body>
  </html>
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fantasy Scores - IPL Predictions League 2025</title>
+  <!-- Link to the external CSS file -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+  <link rel="icon" href="favicon.png" type="image/png">
+</head>
+<body>
+<table id="pointsTable" style="display: none;"></table>
+<table id="predictionTable" style="display: none;"></table>
+<!-- Link to the external JavaScript file -->
+<div class="navbar">
+  <div class="logo">
+    <button class="logo-btn" onclick="goHome('home')">
+      <img src="favicon.png" alt="Logo">
+    </button>
+  </div>
+  <div class="dropdown">
+    <button class="dropbtn" id="home" onclick="goHome('home')">Home</button>
+  </div>
+  <!-- Points Table -->
+  <div class="dropdown">
+    <button class="dropbtn" id="pt" onclick="showPointsTable('pt')">Points Table</button>
+  </div>
+  <!-- Predictions Dropdown -->
+  <div class="dropdown" id="predictions">
+    <button class="dropbtn">Predictions</button>
+    <div class="dropdown-content">
+      <a id="1" href="#" onclick="showPrediction(0)"></a>
+      <a id="2" href="#" onclick="showPrediction(1)"></a>
+      <a id="3" href="#" onclick="showPrediction(2)"></a>
+      <a id="4" href="#" onclick="showPrediction(3)"></a>
+      <a id="5" href="#" onclick="showPrediction(4)"></a>
+      <a id="6" href="#" onclick="showPrediction(5)"></a>
+      <a id="7" href="#" onclick="showPrediction(6)"></a>
+      <a id="8" href="#" onclick="showPrediction(7)"></a>
+    </div>
+  </div>
+  <div class="dropdown" id="export">
+    <button class="dropbtn">Download Table&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</button>
+    <div class="dropdown-content">
+      <div id="desktop">
+        <div class="nested-dropdown">
+          <a>Export as Image ▶</a>
+          <div class="nested-dropdown-content">
+            <a href="#" onclick="exportTable('jpg')">JPEG File</a>
+            <a href="#" onclick="exportTable('pdf')">PDF File</a>
+            <a href="#" onclick="exportTable('png')">PNG File</a>
+          </div>
+        </div>
+        <div class="nested-dropdown">
+          <a>Export as Data/Text ▶</a>
+          <div class="nested-dropdown-content">
+            <a href="#" onclick="exportTable('csv')">CSV File</a>
+            <a href="#" onclick="exportTable('json')">JSON File</a>
+            <a href="#" onclick="exportTable('xlsx')">XLSX (Excel) File</a>
+          </div>
+        </div>
+      </div>
+      <div id="mobile" style="display: none;">
+        <a class="bold">Export as Image ▼</a>
+        <a href="#" onclick="exportTable('jpg')">JPEG File</a>
+        <a href="#" onclick="exportTable('pdf')">PDF File</a>
+        <a href="#" onclick="exportTable('png')">PNG File</a>
+        <a class="bold">Export as Data/Text ▼</a>
+        <a href="#" onclick="exportTable('csv')">CSV File</a>
+        <a href="#" onclick="exportTable('json')">JSON File</a>
+        <a href="#" onclick="exportTable('xlsx')">XLSX (Excel) File</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="title" class="center-content">
+  <h1>Fantasy Scores - IPL Predictions League 2025</h1>
+  <h2>Points Tables and Predictions</h2>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
+>>>>>>> f4ecbf3 (TEST)
